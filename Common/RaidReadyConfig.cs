@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using Terraria.ModLoader.Config;
 
-namespace CalWotGMPFix.Common;
+namespace RaidReady.Common;
 
 public enum BossTargeting
 {
@@ -11,9 +11,9 @@ public enum BossTargeting
 }
 
 // Server-side so the host's settings are synced to everyone who joins.
-public class MPFixConfig : ModConfig
+public class RaidReadyConfig : ModConfig
 {
-    public static MPFixConfig Instance => Terraria.ModLoader.ModContent.GetInstance<MPFixConfig>();
+    public static RaidReadyConfig Instance => Terraria.ModLoader.ModContent.GetInstance<RaidReadyConfig>();
 
     public override ConfigScope Mode => ConfigScope.ServerSide;
 
@@ -84,9 +84,9 @@ public class MPFixConfig : ModConfig
 }
 
 // Per-player settings (each player's own choice).
-public class MPFixClientConfig : ModConfig
+public class RaidReadyClientConfig : ModConfig
 {
-    public static MPFixClientConfig Instance => Terraria.ModLoader.ModContent.GetInstance<MPFixClientConfig>();
+    public static RaidReadyClientConfig Instance => Terraria.ModLoader.ModContent.GetInstance<RaidReadyClientConfig>();
 
     public override ConfigScope Mode => ConfigScope.ClientSide;
 

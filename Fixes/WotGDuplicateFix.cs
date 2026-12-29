@@ -1,12 +1,12 @@
 using System.Collections.Generic;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using NoxusBoss.Content.NPCs.Bosses.Avatar.Projectiles;
 using NoxusBoss.Content.NPCs.Bosses.Avatar.SecondPhaseForm;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Fixes;
+namespace RaidReady.Fixes;
 
 // Avatar of Emptiness - two attacks spawn projectiles without a "server only" check, so in multiplayer every
 // client adds its own copy on top of the server's:
@@ -24,7 +24,7 @@ public static class WotGDuplicateFix
     {
         ClientSpawnBlocker.RegisterPendingSpawnAction(typeof(NoxusBoss.Core.Fixes.ProjectileSpawnManagementSystem), "preSyncAction");
         ClientSpawnBlocker.AddProjectileRule(ShouldBlock);
-        CalWotGMPFix.MarkFix(FixName, true);
+        RaidReady.MarkFix(FixName, true);
     }
 
     public static void PostSetupContent()
@@ -36,7 +36,7 @@ public static class WotGDuplicateFix
 
     private static bool ShouldBlock(IEntitySource source, int type)
     {
-        if (!(MPFixConfig.Instance?.EnableWotGDuplicateFix ?? false) || !serverOnlyTypes.Contains(type))
+        if (!(RaidReadyConfig.Instance?.EnableWotGDuplicateFix ?? false) || !serverOnlyTypes.Contains(type))
             return false;
 
         return ClientSpawnBlocker.UpdatingNPC?.ModNPC is AvatarOfEmptiness;

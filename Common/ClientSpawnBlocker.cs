@@ -6,7 +6,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Common;
+namespace RaidReady.Common;
 
 // In multiplayer the server owns every boss and every boss projectile. Boss AI still runs on each client
 // (for smooth movement), so any spawn call that isn't wrapped in a "server only" check runs on clients too:
@@ -42,7 +42,7 @@ public class ClientSpawnBlocker : ModSystem
         if (field is not null)
             pendingSpawnActionFields.Add(field);
         else
-            CalWotGMPFix.Instance?.Logger.Warn($"Could not find {system?.FullName}.{fieldName}; a blocked spawn may leak its setup onto the next projectile.");
+            RaidReady.Instance?.Logger.Warn($"Could not find {system?.FullName}.{fieldName}; a blocked spawn may leak its setup onto the next projectile.");
     }
 
     public override void Load()

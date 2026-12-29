@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.CalamitasShadow;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.Deerclops;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.Draedon.Ares;
@@ -29,7 +29,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Fixes;
+namespace RaidReady.Fixes;
 
 // Severity 5: these Infernum bosses pick a target at the start of the fight and only switch if that player
 // dies or gets 4000+ units away. Here, whenever one of them starts a new attack, the server picks a new
@@ -111,7 +111,7 @@ public static class InfernumTargetAlternation
         }
 
         mod.Logger.Info($"[{FixName}] hooked {hooked}/{targets.Length + 1} attack-selection methods.");
-        CalWotGMPFix.MarkFix(FixName, hooked == targets.Length + 1);
+        RaidReady.MarkFix(FixName, hooked == targets.Length + 1);
     }
 
     // Returns the next living player in the fight after `current`, or -1 if nobody else is eligible.
@@ -127,12 +127,13 @@ public static class InfernumTargetAlternation
         return -1;
     }
 
-    private static bool Enabled => Main.netMode == NetmodeID.Server && (MPFixConfig.Instance?.TargetingMode ?? BossTargeting.InfernumDefault) != BossTargeting.InfernumDefault;
+    // Singleplayer counts too, for the test kit's bots. With one player there is nobody to switch to.
+    private static bool Enabled => Main.netMode != NetmodeID.MultiplayerClient && (RaidReadyConfig.Instance?.TargetingMode ?? BossTargeting.InfernumDefault) != BossTargeting.InfernumDefault;
 
     // Picks the boss's next target according to the configured mode. -1 = keep the current target.
     private static int ChooseTarget(int current, Microsoft.Xna.Framework.Vector2 bossCenter)
     {
-        if (MPFixConfig.Instance.TargetingMode == BossTargeting.Alternate)
+        if (RaidReadyConfig.Instance.TargetingMode == BossTargeting.Alternate)
             return NextPlayer(current, bossCenter);
 
         // ClassWeighted: weighted random over everyone in the fight (the current target can be picked again).
@@ -216,7 +217,7 @@ public class InfernumTimedTargetSwitch : ModSystem
 
     public override void PostUpdateNPCs()
     {
-        if (Main.netMode != NetmodeID.Server || (MPFixConfig.Instance?.TargetingMode ?? BossTargeting.InfernumDefault) == BossTargeting.InfernumDefault || !InfernumMode.InfernumMode.CanUseCustomAIs)
+        if (Main.netMode == NetmodeID.MultiplayerClient || (RaidReadyConfig.Instance?.TargetingMode ?? BossTargeting.InfernumDefault) == BossTargeting.InfernumDefault || !InfernumMode.InfernumMode.CanUseCustomAIs)
             return;
         if (Main.GameUpdateCount % (TimedSwitchSeconds * 60) != 0)
             return;

@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,7 +10,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace CalWotGMPFix.Features;
+namespace RaidReady.Features;
 
 // Boss-fight lives + spectating (multiplayer only).
 //
@@ -154,13 +154,13 @@ public class BossLivesSystem : ModSystem
             return;
 
         int index = layers.FindIndex(l => l.Name == "Vanilla: Resource Bars");
-        layers.Insert(index < 0 ? layers.Count : index + 1, new LegacyGameInterfaceLayer("CalWotGMPFix: Lives and Spectate", DrawOverlay, InterfaceScaleType.UI));
+        layers.Insert(index < 0 ? layers.Count : index + 1, new LegacyGameInterfaceLayer("RaidReady: Lives and Spectate", DrawOverlay, InterfaceScaleType.UI));
     }
 
     private static bool DrawOverlay()
     {
         BossLivesPlayer lives = Main.LocalPlayer.GetModPlayer<BossLivesPlayer>();
-        int maxLives = MPFixConfig.Instance?.BossFightLives ?? 0;
+        int maxLives = RaidReadyConfig.Instance?.BossFightLives ?? 0;
         List<string> lines = [];
 
         if (BossLivesPlayer.Spectating)
@@ -190,21 +190,21 @@ public class BossLivesPlayer : ModPlayer
     {
         get
         {
-            int maxLives = MPFixConfig.Instance?.BossFightLives ?? 0;
+            int maxLives = RaidReadyConfig.Instance?.BossFightLives ?? 0;
             return maxLives > 0 && DeathsThisFight >= maxLives;
         }
     }
 
     // True when the local player is dead in multiplayer and wants to spectate.
     public static bool Spectating =>
-        Main.netMode == NetmodeID.MultiplayerClient && Main.LocalPlayer.dead && (MPFixClientConfig.Instance?.SpectateWhenDead ?? false);
+        Main.netMode == NetmodeID.MultiplayerClient && Main.LocalPlayer.dead && (RaidReadyClientConfig.Instance?.SpectateWhenDead ?? false);
 
     private int syncCounter;
 
     public void OnFightEnded()
     {
         if (DeathsThisFight > 0 && OutOfLives)
-            Main.NewText("[MP Fix] Fight over - respawning.", Color.LightGreen);
+            Main.NewText("[Raid Ready] Fight over - respawning.", Color.LightGreen);
         DeathsThisFight = 0;
     }
 
@@ -214,14 +214,14 @@ public class BossLivesPlayer : ModPlayer
             return;
 
         DeathsThisFight++;
-        int maxLives = MPFixConfig.Instance?.BossFightLives ?? 0;
+        int maxLives = RaidReadyConfig.Instance?.BossFightLives ?? 0;
         if (maxLives <= 0)
             return;
 
         if (OutOfLives)
-            Main.NewText("[MP Fix] Out of lives - spectating until the fight ends.", Color.OrangeRed);
+            Main.NewText("[Raid Ready] Out of lives - spectating until the fight ends.", Color.OrangeRed);
         else
-            Main.NewText($"[MP Fix] {maxLives - DeathsThisFight} {(maxLives - DeathsThisFight == 1 ? "life" : "lives")} left this fight.", Color.Orange);
+            Main.NewText($"[Raid Ready] {maxLives - DeathsThisFight} {(maxLives - DeathsThisFight == 1 ? "life" : "lives")} left this fight.", Color.Orange);
     }
 
     public override void UpdateDead()

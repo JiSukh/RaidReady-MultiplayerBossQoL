@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using CalamityMod.Projectiles.Boss;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.AdultEidolonWyrm;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.Providence;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.Yharon;
@@ -15,7 +15,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Fixes;
+namespace RaidReady.Fixes;
 
 // Infernum Mode multiplayer fixes.
 //
@@ -35,7 +35,7 @@ namespace CalWotGMPFix.Fixes;
 //    indexing Main.npc[-1], King Slime's DeathSlash removing from an empty list). An exception in the update
 //    loop can take the game or the server down, which kicks everyone. This catches and logs those instead.
 [JITWhenModsEnabled("InfernumMode")]
-public static class InfernumMPFix
+public static class InfernumFixes
 {
     public const string DuplicateFixName = "Infernum duplicate projectile fix";
     public const string GhostNPCFixName = "Infernum ghost enemy fix";
@@ -54,8 +54,8 @@ public static class InfernumMPFix
         ClientSpawnBlocker.RegisterPendingSpawnAction(typeof(ProjectileSpawnManagementSystem), "preSyncAction");
         ClientSpawnBlocker.AddProjectileRule(ShouldBlockProjectile);
         ClientSpawnBlocker.AddNPCRule(ShouldBlockNPC);
-        CalWotGMPFix.MarkFix(DuplicateFixName, true);
-        CalWotGMPFix.MarkFix(GhostNPCFixName, true);
+        RaidReady.MarkFix(DuplicateFixName, true);
+        RaidReady.MarkFix(GhostNPCFixName, true);
 
         // --- 3. Crash guard ---
         bool guardApplied = false;
@@ -70,10 +70,10 @@ public static class InfernumMPFix
         {
             mod.Logger.Error("Infernum crash guard failed to apply.", e);
         }
-        CalWotGMPFix.MarkFix(CrashGuardName, guardApplied);
+        RaidReady.MarkFix(CrashGuardName, guardApplied);
 
         // --- 4. Providence arena (InfernumProvidenceArenaPlayer) ---
-        CalWotGMPFix.MarkFix(ProvidenceArenaName, true);
+        RaidReady.MarkFix(ProvidenceArenaName, true);
     }
 
     // Called after content loads, when projectile IDs exist.
@@ -112,7 +112,7 @@ public static class InfernumMPFix
 
     private static bool ShouldBlockProjectile(IEntitySource source, int type)
     {
-        if (!(MPFixConfig.Instance?.EnableInfernumDuplicateFix ?? false))
+        if (!(RaidReadyConfig.Instance?.EnableInfernumDuplicateFix ?? false))
             return false;
 
         // Infernum's NewProjectileBetter always uses a bare EntitySource_WorldEvent.
@@ -124,13 +124,13 @@ public static class InfernumMPFix
 
     // A client never legitimately spawns an NPC in multiplayer: it would exist only on that client.
     private static bool ShouldBlockNPC(IEntitySource source, int type) =>
-        (MPFixConfig.Instance?.EnableInfernumDuplicateFix ?? false) && InServerOwnedInfernumCode();
+        (RaidReadyConfig.Instance?.EnableInfernumDuplicateFix ?? false) && InServerOwnedInfernumCode();
 
     // ---------------- Crash guard ----------------
 
     private static bool GuardNPCPreAI(Func<GlobalNPCOverrides, NPC, bool> orig, GlobalNPCOverrides self, NPC npc)
     {
-        if (!(MPFixConfig.Instance?.EnableInfernumCrashGuard ?? false))
+        if (!(RaidReadyConfig.Instance?.EnableInfernumCrashGuard ?? false))
             return orig(self, npc);
 
         // Golem stores its fists/heads as NPC indices in ExtraAI[0..3]. On a client those can be -1 until the
@@ -183,7 +183,7 @@ public static class InfernumMPFix
 
     private static void GuardProjectileAI(On_Projectile.orig_AI orig, Projectile self)
     {
-        if (!(MPFixConfig.Instance?.EnableInfernumCrashGuard ?? false) || !IsInfernumProjectile(self))
+        if (!(RaidReadyConfig.Instance?.EnableInfernumCrashGuard ?? false) || !IsInfernumProjectile(self))
         {
             orig(self);
             return;
@@ -208,9 +208,9 @@ public static class InfernumMPFix
 
         // Full stack trace the first time, then every 600th repeat so the log doesn't flood.
         if (count == 0)
-            CalWotGMPFix.Instance.Logger.Error($"[InfernumGuard] {side} caught exception in {where}. The game kept running.", e);
+            RaidReady.Instance.Logger.Error($"[InfernumGuard] {side} caught exception in {where}. The game kept running.", e);
         else if (count % 600 == 0)
-            CalWotGMPFix.Instance.Logger.Warn($"[InfernumGuard] {side} {where}: {e.GetType().Name} repeated {count} times.");
+            RaidReady.Instance.Logger.Warn($"[InfernumGuard] {side} {where}: {e.GetType().Name} repeated {count} times.");
     }
 }
 
@@ -226,7 +226,7 @@ public class InfernumProvidenceArenaPlayer : ModPlayer
     {
         if (Main.netMode != NetmodeID.MultiplayerClient || Player.whoAmI != Main.myPlayer || Player.dead)
             return;
-        if (!(MPFixConfig.Instance?.EnableProvidenceArena ?? false) || !InfernumMode.InfernumMode.CanUseCustomAIs)
+        if (!(RaidReadyConfig.Instance?.EnableProvidenceArena ?? false) || !InfernumMode.InfernumMode.CanUseCustomAIs)
             return;
 
         int providenceIndex = CalamityMod.NPCs.CalamityGlobalNPC.holyBoss;

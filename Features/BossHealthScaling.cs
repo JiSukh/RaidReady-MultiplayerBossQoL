@@ -1,10 +1,10 @@
 using System;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Features;
+namespace RaidReady.Features;
 
 // Replaces each mod's own multiplayer boss health scaling with one simple rule:
 //   boss health = single-player health * (1 + X% per extra player)
@@ -23,7 +23,7 @@ public class BossHealthScaling : GlobalNPC
         if (computingBaseline || numPlayers <= 1 || !npc.boss)
             return;
 
-        MPFixConfig config = MPFixConfig.Instance;
+        RaidReadyConfig config = RaidReadyConfig.Instance;
         if (config is null || !config.OverrideBossHealthScaling)
             return;
 
@@ -55,7 +55,7 @@ public class BossHealthScaling : GlobalNPC
         npc.lifeMax = Scale(singlePlayerLife, numPlayers, config);
     }
 
-    private static int Scale(int singlePlayerLife, int numPlayers, MPFixConfig config)
+    private static int Scale(int singlePlayerLife, int numPlayers, RaidReadyConfig config)
     {
         float multiplier = 1f + config.BossHealthPerExtraPlayer / 100f * (numPlayers - 1);
         return Math.Max(1, (int)Math.Round(singlePlayerLife * multiplier));

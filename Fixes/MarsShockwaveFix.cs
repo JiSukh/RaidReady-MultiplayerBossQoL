@@ -1,5 +1,5 @@
 using System;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using NoxusBoss.Content.NPCs.Bosses.Draedon.Projectiles;
@@ -8,7 +8,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Fixes;
+namespace RaidReady.Fixes;
 
 // Mars - Electric Shockwave
 // WotG only pushes players and Solyn back when Main.netMode == SinglePlayer, so in multiplayer the
@@ -21,7 +21,7 @@ public class MarsShockwaveFix : GlobalProjectile
 
     public override void PostAI(Projectile projectile)
     {
-        if (Main.netMode == NetmodeID.SinglePlayer || !(MPFixConfig.Instance?.EnableShockwavePush ?? false))
+        if (Main.netMode == NetmodeID.SinglePlayer || !(RaidReadyConfig.Instance?.EnableShockwavePush ?? false))
             return;
         if (projectile.Opacity < 0.3f)
             return;

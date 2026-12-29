@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Diagnostics;
+namespace RaidReady.Diagnostics;
 
 // Once a second, logs every active boss on this machine to client.log / server.log as a "[BossTrace]" line.
 // After a test session, line up the host's server.log with each player's client.log by time:
@@ -21,7 +21,7 @@ public class BossTraceSystem : ModSystem
 
     public override void PostUpdateNPCs()
     {
-        if (!(MPFixConfig.Instance?.EnableBossTrace ?? false) || Main.netMode == NetmodeID.SinglePlayer)
+        if (!(RaidReadyConfig.Instance?.EnableBossTrace ?? false) || Main.netMode == NetmodeID.SinglePlayer)
             return;
 
         int second = (int)(Main.GameUpdateCount / 60);
@@ -40,7 +40,7 @@ public class BossTraceSystem : ModSystem
 
             string name = npc.ModNPC is null ? $"Terraria/{NPCID.Search.GetName(npc.type)}" : $"{npc.ModNPC.Mod.Name}/{npc.ModNPC.Name}";
             string ai = string.Join(",", npc.ai.Select(f => f.ToString("0.##", CultureInfo.InvariantCulture)));
-            CalWotGMPFix.Instance.Logger.Info(
+            RaidReady.Instance.Logger.Info(
                 $"[BossTrace] {time} {side} {name} slot={npc.whoAmI} life={npc.life}/{npc.lifeMax} " +
                 $"pos={Fmt(npc.Center)} vel={Fmt(npc.velocity)} target={npc.target} ai=[{ai}] state={GetState(npc)}" +
                 (hasInfernum ? InfernumTraceHelper.ExtraAI(npc) : ""));
@@ -48,7 +48,7 @@ public class BossTraceSystem : ModSystem
 
         if (ClientSpawnBlocker.BlockedProjectiles > 0 || ClientSpawnBlocker.BlockedNPCs > 0)
         {
-            CalWotGMPFix.Instance.Logger.Info($"[BossTrace] {time} {side} blocked {ClientSpawnBlocker.BlockedProjectiles} duplicate projectile(s) and {ClientSpawnBlocker.BlockedNPCs} ghost NPC(s) this second");
+            RaidReady.Instance.Logger.Info($"[BossTrace] {time} {side} blocked {ClientSpawnBlocker.BlockedProjectiles} duplicate projectile(s) and {ClientSpawnBlocker.BlockedNPCs} ghost NPC(s) this second");
             ClientSpawnBlocker.BlockedProjectiles = 0;
             ClientSpawnBlocker.BlockedNPCs = 0;
         }

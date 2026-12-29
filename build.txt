@@ -1,4 +1,4 @@
-displayName = Calamity, WotG & Infernum Multiplayer Fixes (Test)
+displayName = Raid Ready: Multiplayer Boss QoL
 author = Loa
 version = 0.6.1
 side = Both

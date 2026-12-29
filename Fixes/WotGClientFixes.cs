@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using NoxusBoss.Content.NPCs.Bosses.Avatar.SecondPhaseForm;
 using NoxusBoss.Content.NPCs.Bosses.Draedon;
 using NoxusBoss.Content.NPCs.Bosses.NamelessDeity;
@@ -11,7 +11,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Fixes;
+namespace RaidReady.Fixes;
 
 // Fixes found in Loa's first WotG test session (11 Nov 2026).
 //
@@ -58,7 +58,7 @@ public static class WotGClientFixes
         {
             mod.Logger.Error("Nameless constellation crash fix failed to apply.", e);
         }
-        CalWotGMPFix.MarkFix(ConstellationFixName, constellationApplied);
+        RaidReady.MarkFix(ConstellationFixName, constellationApplied);
 
         // --- 2. Sync smoothing ---
         bool smoothingApplied = false;
@@ -74,7 +74,7 @@ public static class WotGClientFixes
         {
             mod.Logger.Error("WotG sync smoothing failed to apply.", e);
         }
-        CalWotGMPFix.MarkFix(SyncSmoothingName, smoothingApplied);
+        RaidReady.MarkFix(SyncSmoothingName, smoothingApplied);
     }
 
     // ---------------- 1. Constellation crash ----------------
@@ -116,14 +116,14 @@ public static class WotGClientFixes
             if (!loggedRendererError)
             {
                 loggedRendererError = true;
-                CalWotGMPFix.Instance.Logger.Warn("[WotG fix] Constellation renderer hit missing data; skipped drawing stars for that frame instead of crashing.", e);
+                RaidReady.Instance.Logger.Warn("[WotG fix] Constellation renderer hit missing data; skipped drawing stars for that frame instead of crashing.", e);
             }
         }
     }
 
     // ---------------- 2. Sync smoothing ----------------
 
-    private static bool Smoothing => Main.netMode == NetmodeID.MultiplayerClient && (MPFixConfig.Instance?.EnableWotGSyncSmoothing ?? false);
+    private static bool Smoothing => Main.netMode == NetmodeID.MultiplayerClient && (RaidReadyConfig.Instance?.EnableWotGSyncSmoothing ?? false);
 
     private static void ReceiveAvatar(Action<AvatarOfEmptiness, BinaryReader> orig, AvatarOfEmptiness self, BinaryReader reader)
     {

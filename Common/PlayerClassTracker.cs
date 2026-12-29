@@ -1,7 +1,7 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Common;
+namespace RaidReady.Common;
 
 public enum PlayerClass { Melee, Ranged, Magic, Rogue, Summoner, Other }
 
@@ -40,7 +40,7 @@ public class PlayerClassTracker : ModPlayer
 
     public static int WeightFor(Player player)
     {
-        MPFixConfig c = MPFixConfig.Instance;
+        RaidReadyConfig c = RaidReadyConfig.Instance;
         PlayerClassTracker tracker = player.GetModPlayer<PlayerClassTracker>();
         tracker.Refresh();
         return tracker.CurrentClass switch

@@ -3,7 +3,7 @@
   <!-- Standard tModLoader mod project, for opening in Visual Studio / Rider. -->
   <Import Project="..\tModLoader.targets" />
   <PropertyGroup>
-    <AssemblyName>CalWotGMPFix</AssemblyName>
+    <AssemblyName>RaidReady</AssemblyName>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 </Project>

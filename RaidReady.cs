@@ -1,17 +1,17 @@
 using System;
 using System.Collections.Generic;
-using CalWotGMPFix.Fixes;
+using RaidReady.Fixes;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix;
+namespace RaidReady;
 
-public class CalWotGMPFix : Mod
+public class RaidReady : Mod
 {
     // Versions this build was written and tested against. Other versions still load, but patches
     // that fail to find their target code switch themselves off instead of crashing.
     public static readonly Version TestedWotGVersion = new(1, 2, 31);
 
-    public static CalWotGMPFix Instance { get; private set; }
+    public static RaidReady Instance { get; private set; }
 
     // Name -> whether it applied. Shown in chat on world entry so both players can confirm.
     public static readonly Dictionary<string, bool> FixStatus = [];
@@ -36,7 +36,7 @@ public class CalWotGMPFix : Mod
 
         if (ModLoader.HasMod("InfernumMode"))
         {
-            InfernumMPFix.Apply(this);
+            InfernumFixes.Apply(this);
             InfernumSharedMechanics.Apply(this);
             InfernumTargetAlternation.Apply(this);
         }
@@ -46,13 +46,13 @@ public class CalWotGMPFix : Mod
     {
         WotGDuplicateFix.PostSetupContent();
         if (ModLoader.HasMod("InfernumMode"))
-            InfernumMPFix.PostSetupContent();
+            InfernumFixes.PostSetupContent();
     }
 
     public override void Unload()
     {
         if (ModLoader.HasMod("InfernumMode"))
-            InfernumMPFix.Unload();
+            InfernumFixes.Unload();
         Instance = null;
         FixStatus.Clear();
     }

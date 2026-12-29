@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using InfernumMode.Content.Buffs;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using InfernumMode;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.BrimstoneElemental;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.CalamitasShadow;
@@ -18,7 +18,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Fixes;
+namespace RaidReady.Fixes;
 
 // Severity 4 (Loa chose "everyone"): several Infernum mechanics only act on the player the boss is targeting,
 // because the code says "target.X = ...". In multiplayer, boss AI runs on every client, but only the
@@ -66,7 +66,7 @@ public static class InfernumSharedMechanics
             (ThreeRefsHook)SCalArenaKill));
 
         mod.Logger.Info($"[{FixName}] hooked: {string.Join(", ", applied)}");
-        CalWotGMPFix.MarkFix(FixName, applied.Count == 8);
+        RaidReady.MarkFix(FixName, applied.Count == 8);
     }
 
     private delegate void RoseBurstHook(OrigRoseBurst orig, NPC npc, Player target, bool pissedOff, ref float attackTimer, ref float frameType);
@@ -77,7 +77,7 @@ public static class InfernumSharedMechanics
     private static bool TryGetLocalNonTarget(NPC npc, out Player player)
     {
         player = null;
-        if (Main.netMode != NetmodeID.MultiplayerClient || !(MPFixConfig.Instance?.EnableSharedHazards ?? false))
+        if (Main.netMode != NetmodeID.MultiplayerClient || !(RaidReadyConfig.Instance?.EnableSharedHazards ?? false))
             return false;
         if (!npc.active || npc.target == Main.myPlayer)
             return false;

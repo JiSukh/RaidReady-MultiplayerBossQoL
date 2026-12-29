@@ -5,7 +5,7 @@ using Mono.Cecil;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 
-namespace CalWotGMPFix.Common;
+namespace RaidReady.Common;
 
 // IL edits kept free of tModLoader types so they can be tested offline against the real NoxusBoss.dll.
 public static class ILPatches

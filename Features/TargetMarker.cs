@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -8,7 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace CalWotGMPFix.Features;
+namespace RaidReady.Features;
 
 // Draws the head icon of every boss currently targeting a player above that player's head, so everyone can see
 // who the boss is going after. Uses npc.target, which the server syncs to all clients.
@@ -19,12 +19,12 @@ public class TargetMarkerSystem : ModSystem
     public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
     {
         int index = layers.FindIndex(l => l.Name == "Vanilla: Entity Health Bars");
-        layers.Insert(index < 0 ? 0 : index + 1, new LegacyGameInterfaceLayer("CalWotGMPFix: Boss Target Marker", Draw, InterfaceScaleType.Game));
+        layers.Insert(index < 0 ? 0 : index + 1, new LegacyGameInterfaceLayer("RaidReady: Boss Target Marker", Draw, InterfaceScaleType.Game));
     }
 
     private static bool Draw()
     {
-        if (Main.netMode != NetmodeID.MultiplayerClient || !(MPFixClientConfig.Instance?.ShowTargetMarker ?? false))
+        if (Main.netMode != NetmodeID.MultiplayerClient || !(RaidReadyClientConfig.Instance?.ShowTargetMarker ?? false))
             return true;
 
         headsByPlayer.Clear();

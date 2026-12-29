@@ -1,21 +1,14 @@
+<img src="icon_workshop.png" width="160" align="right" alt="Queen Bee hovering over three players, with the title Raid Ready">
 
-# WORK IN PROGRESS, NOT FINISHED
+# Raid Ready: Multiplayer Boss QoL
 
-# Disclosures
+A tModLoader mod that makes boss fights work better with friends, with support for **Calamity**, **Infernum Mode** and **Wrath of the Gods**.
 
-This project is *HEAVILY* AI coded, and mostly made as an experiment with a friend. 
+It fixes multiplayer bugs in Infernum and Wrath of the Gods boss fights, shares each boss's attention between players, and adds a few co-op options such as lives per fight. It doesn't modify or redistribute those mods: it hooks them while the game runs. Everyone on the server needs it installed.
 
-We know that neither Infernum nor WoTG isn't meant to be played in multiplayer. We might also split this into different mods, depending on demand and/or needs.
+**Requires** Calamity, Wrath of the Gods and Luminance. Infernum is optional.
 
-Don't bother the original mod creators if you find issues with this mod.
-
-# InfernumGodsMultiplayerFix
-
-Fix for Calamity Infernum and Wrath of The Gods bosses and general bugs.
-
-A tModLoader patch mod (internal name `CalWotGMPFix`) that fixes multiplayer bugs in **Calamity: Infernum Mode** and **Calamity: Wrath of the Gods**, and adds a few co-op features. It doesn't modify or redistribute either mod: it hooks them at runtime. Everyone on the server needs it installed.
-
-Built for Infernum 2.0.1.35, Wrath of the Gods 1.2.31 and Calamity 2.2.4 (tModLoader 2026.09). If a hook target can't be found in another version, that fix switches itself off and says so in chat and the log.
+**Built for** Calamity 2.2.4, Infernum 2.0.1.35 and Wrath of the Gods 1.2.31. If a fix doesn't match another version, it switches itself off and says so in chat and the log.
 
 ## Bug fixes
 
@@ -42,7 +35,18 @@ Built for Infernum 2.0.1.35, Wrath of the Gods 1.2.31 and Calamity 2.2.4 (tModLo
 
 Per-player settings: spectate a teammate while dead (`[` / `]` to switch), boss target marker over whoever each boss is targeting.
 
-## Testing commands
+## Boss test menu
+
+A menu for trying bosses alone, without a second copy of the game. It only works in singleplayer, in a world named **Boss Test**: create a new world with that name and it generates as a flat arena. Press **F6** to show or hide the menu.
+
+- Spawn any of 47 bosses in the right place, time and biome, with Infernum switched on if you have it
+- Jump to a phase (Infernum and Wrath of the Gods fights), and turn enrage on or off for bosses that react to biome, place or time
+- Add up to three bots that count as players, to see who a boss hunts
+- Fly and dash without any gear, and use god mode with a count of the hits you would have taken
+
+Bots don't attack, take damage or use the network, so they can't show desync.
+
+## Test commands
 
 | Command | |
 |---|---|
@@ -56,8 +60,24 @@ Per-player settings: spectate a teammate while dead (`[` / `]` to switch), boss 
 
 ## Building
 
-Clone into `Documents/My Games/Terraria/tModLoader/ModSources/CalWotGMPFix`, then in tModLoader: Workshop -> Develop Mods -> CalWotGMPFix -> Build + Reload. Requires Calamity, Wrath of the Gods and Luminance (Infernum optional).
+From your user folder, clone into a folder named `RaidReady`. tModLoader needs the folder to match the mod's internal name:
+
+```
+git clone https://github.com/JiSukh/RaidReady-MultiplayerBossQoL "Documents/My Games/Terraria/tModLoader/ModSources/RaidReady"
+```
+
+Then in tModLoader: Workshop -> Develop Mods -> RaidReady -> Build + Reload.
+
+The mod used to be called `CalWotGMPFix`. If you have that version, remove it first.
 
 ## Credits
 
-Calamity Mod is by Azafure, LLC; Infernum Mode and Calamity: Wrath of the Gods are by Lucille Karma and their teams. This mod only references them; several fixes re-implement small pieces of their boss logic (noted in the code comments) so the same rule applies to every player.
+Terraria and the art in the icon are by Re-Logic. Calamity Mod is by Azafure, LLC; Infernum Mode and Calamity: Wrath of the Gods are by Lucille Karma and their teams. This mod only references them; several fixes re-implement small pieces of their boss logic (noted in the code comments) so the same rule applies to every player.
+
+## Disclosures
+
+This project is *HEAVILY* AI coded, and mostly made as an experiment with a friend.
+
+We know that neither Infernum nor WoTG is meant to be played in multiplayer. We might also split this into different mods, depending on demand and/or needs.
+
+Don't bother the original mod creators if you find issues with this mod.

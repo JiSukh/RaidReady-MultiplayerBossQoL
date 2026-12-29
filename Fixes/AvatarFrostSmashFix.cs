@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Reflection;
-using CalWotGMPFix.Common;
+using RaidReady.Common;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using MonoMod.Utils;
@@ -14,7 +14,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Fixes;
+namespace RaidReady.Fixes;
 
 // Avatar of Emptiness - Frost Screen Smash
 //
@@ -55,7 +55,7 @@ public static class AvatarFrostSmashFix
             mod.Logger.Error("Avatar ReceiveExtraAI fix failed, Frost Screen Smash will stay disabled in MP.", e);
             ReceiveFixApplied = false;
         }
-        CalWotGMPFix.MarkFix(ReceiveFixName, ReceiveFixApplied);
+        RaidReady.MarkFix(ReceiveFixName, ReceiveFixApplied);
 
         // --- 2. Re-enable the attack in MP ---
         bool smashApplied = false;
@@ -94,7 +94,7 @@ public static class AvatarFrostSmashFix
                 mod.Logger.Error("Could not re-enable Avatar Frost Screen Smash in MP.", e);
             }
         }
-        CalWotGMPFix.MarkFix(FrostSmashName, smashApplied);
+        RaidReady.MarkFix(FrostSmashName, smashApplied);
     }
 
     // Replaces "() => Main.netMode != NetmodeID.SinglePlayer". True = skip the attack.
@@ -103,7 +103,7 @@ public static class AvatarFrostSmashFix
         if (Main.netMode == NetmodeID.SinglePlayer)
             return false;
 
-        return !ReceiveFixApplied || !(MPFixConfig.Instance?.EnableFrostScreenSmash ?? false);
+        return !ReceiveFixApplied || !(RaidReadyConfig.Instance?.EnableFrostScreenSmash ?? false);
     }
 
     private static void TwinkleTelegraphsDetour(Action<AvatarOfEmptiness> orig, AvatarOfEmptiness self)

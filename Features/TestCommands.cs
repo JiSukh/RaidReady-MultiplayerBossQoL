@@ -8,7 +8,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace CalWotGMPFix.Features;
+namespace RaidReady.Features;
 
 // Test helpers so a boss gauntlet can be run back to back. Type these in chat.
 //   /mptest list            - numbered boss list with where to fight each one
@@ -77,7 +77,7 @@ public class MPTestCommand : ModCommand
     public override CommandType Type => CommandType.World; // runs on the server in multiplayer
     public override string Command => "mptest";
     public override string Usage => "/mptest list | boss <number or name> | next | kill | gather";
-    public override string Description => "Multiplayer boss test helpers (CalWotGMPFix)";
+    public override string Description => "Multiplayer boss test helpers (RaidReady)";
 
     private static int[] NPCOf(string mod, string name) =>
         ModContent.TryFind(mod, name, out ModNPC npc) ? [npc.Type] : [];
@@ -207,7 +207,7 @@ public class MPGodCommand : ModCommand
     public override void Action(CommandCaller caller, string input, string[] args)
     {
         MPGodPlayer.Enabled = !MPGodPlayer.Enabled;
-        Main.NewText($"[MP Fix] God mode {(MPGodPlayer.Enabled ? "ON" : "OFF")}", MPGodPlayer.Enabled ? Color.Gold : Color.Gray);
+        Main.NewText($"[Raid Ready] God mode {(MPGodPlayer.Enabled ? "ON" : "OFF")}", MPGodPlayer.Enabled ? Color.Gold : Color.Gray);
     }
 }
 
@@ -215,7 +215,13 @@ public class MPGodPlayer : ModPlayer
 {
     public static bool Enabled;
 
-    public override bool FreeDodge(Player.HurtInfo info) => Enabled && Player.whoAmI == Main.myPlayer;
+    public override bool FreeDodge(Player.HurtInfo info)
+    {
+        if (!Enabled || Player.whoAmI != Main.myPlayer)
+            return false;
+        TestKit.TestPilot.CountHit(info);
+        return true;
+    }
 
     public override bool PreKill(double damage, int hitDirection, bool pvp, ref bool playSound, ref bool genDust, ref Terraria.DataStructures.PlayerDeathReason damageSource)
     {
