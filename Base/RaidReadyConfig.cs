@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using Terraria.ModLoader.Config;
 
-namespace RaidReady.Common;
+namespace RaidReady.Base;
 
 public enum BossTargeting
 {
@@ -17,32 +17,20 @@ public class RaidReadyConfig : ModConfig
 
     public override ConfigScope Mode => ConfigScope.ServerSide;
 
-    [Header("BugFixes")]
-    [DefaultValue(true)]
-    public bool EnableFrostScreenSmash { get; set; } = true;
+    [Header("Base")]
+    // 0 = unlimited (normal respawning). Otherwise, once you've died this many times during a boss fight
+    // you stay dead and spectate until the fight ends.
+    [Range(0, 20)] [DefaultValue(1)] [Slider]
+    public int BossFightLives { get; set; } = 1;
 
+    // Replace each mod's own multiplayer boss health scaling with: single-player health * (1 + X% per extra player).
     [DefaultValue(true)]
-    public bool EnableShockwavePush { get; set; } = true;
+    public bool OverrideBossHealthScaling { get; set; } = true;
 
-    [DefaultValue(true)]
-    public bool EnableInfernumDuplicateFix { get; set; } = true;
+    [Range(0, 200)] [Increment(5)] [DefaultValue(50)] [Slider]
+    public int BossHealthPerExtraPlayer { get; set; } = 50;
 
-    [DefaultValue(true)]
-    public bool EnableInfernumCrashGuard { get; set; } = true;
-
-    [DefaultValue(true)]
-    public bool EnableProvidenceArena { get; set; } = true;
-
-    [DefaultValue(true)]
-    public bool EnableWotGDuplicateFix { get; set; } = true;
-
-    [DefaultValue(true)]
-    public bool EnableWotGSyncSmoothing { get; set; } = true;
-
-    [Header("Gameplay")]
-    [DefaultValue(true)]
-    public bool EnableSharedHazards { get; set; } = true;
-
+    [Header("Infernum")]
     [DefaultValue(BossTargeting.ClassWeighted)]
     [DrawTicks]
     public BossTargeting TargetingMode { get; set; } = BossTargeting.ClassWeighted;
@@ -66,17 +54,30 @@ public class RaidReadyConfig : ModConfig
     [Range(0, 20)] [DefaultValue(5)] [Slider]
     public int OtherClassWeight { get; set; } = 5;
 
-    // 0 = unlimited (normal respawning). Otherwise, once you've died this many times during a boss fight
-    // you stay dead and spectate until the fight ends.
-    [Range(0, 20)] [DefaultValue(1)] [Slider]
-    public int BossFightLives { get; set; } = 1;
-
-    // Replace each mod's own multiplayer boss health scaling with: single-player health * (1 + X% per extra player).
     [DefaultValue(true)]
-    public bool OverrideBossHealthScaling { get; set; } = true;
+    public bool EnableSharedHazards { get; set; } = true;
 
-    [Range(0, 200)] [Increment(5)] [DefaultValue(50)] [Slider]
-    public int BossHealthPerExtraPlayer { get; set; } = 50;
+    [DefaultValue(true)]
+    public bool EnableProvidenceArena { get; set; } = true;
+
+    [DefaultValue(true)]
+    public bool EnableInfernumDuplicateFix { get; set; } = true;
+
+    [DefaultValue(true)]
+    public bool EnableInfernumCrashGuard { get; set; } = true;
+
+    [Header("WrathOfTheGods")]
+    [DefaultValue(true)]
+    public bool EnableFrostScreenSmash { get; set; } = true;
+
+    [DefaultValue(true)]
+    public bool EnableShockwavePush { get; set; } = true;
+
+    [DefaultValue(true)]
+    public bool EnableWotGDuplicateFix { get; set; } = true;
+
+    [DefaultValue(true)]
+    public bool EnableWotGSyncSmoothing { get; set; } = true;
 
     [Header("Diagnostics")]
     [DefaultValue(true)]

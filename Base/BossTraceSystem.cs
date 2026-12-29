@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
-using RaidReady.Common;
+using RaidReady.Addons.Infernum;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace RaidReady.Diagnostics;
+namespace RaidReady.Base;
 
 // Once a second, logs every active boss on this machine to client.log / server.log as a "[BossTrace]" line.
 // After a test session, line up the host's server.log with each player's client.log by time:
@@ -80,18 +80,5 @@ public class BossTraceSystem : ModSystem
         {
             return "?";
         }
-    }
-}
-
-[JITWhenModsEnabled("InfernumMode")]
-internal static class InfernumTraceHelper
-{
-    // First 12 Infernum ExtraAI slots: attack timers/sub-states live here for most reworked bosses.
-    public static string ExtraAI(NPC npc)
-    {
-        if (!InfernumMode.InfernumMode.CanUseCustomAIs || !InfernumMode.Core.OverridingSystem.NPCBehaviorOverride.Registered(npc.type))
-            return "";
-        float[] extra = InfernumMode.Utilities.Infernum(npc).ExtraAI;
-        return " infernumAI=[" + string.Join(",", extra.Take(12).Select(f => f.ToString("0.##", CultureInfo.InvariantCulture))) + "]";
     }
 }

@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Reflection;
-using RaidReady.Common;
+using RaidReady.Base;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using MonoMod.Utils;
@@ -14,16 +14,17 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace RaidReady.Fixes;
+namespace RaidReady.Addons.WrathOfTheGods;
 
 // Avatar of Emptiness - Frost Screen Smash
 //
 // 1. Bug fix (always on): ReceiveExtraAI never reads the telegraph list, so every field after it
-//    (the AI state stack) is read from the wrong bytes on clients. See ILPatches.FixTelegraphReadLoop.
+//    (the AI state stack) is read from the wrong bytes on clients. See AvatarILPatches.FixTelegraphReadLoop.
 //
 // 2. WotG skips this attack in multiplayer. With the read fixed, we let it run, but make the
 //    server the only one that rolls the random telegraphs. Clients draw the telegraphs the server
 //    sent instead of rolling their own (which showed the "safe" red twinkle in the wrong place).
+[JITWhenModsEnabled("NoxusBoss")]
 public static class AvatarFrostSmashFix
 {
     public const string ReceiveFixName = "Avatar network read fix";
@@ -45,9 +46,9 @@ public static class AvatarFrostSmashFix
             using (DynamicMethodDefinition dmd = new(receive))
             {
                 // Dry run on a copy first so a mismatch never leaves a half-applied hook.
-                new MonoMod.Cil.ILContext(dmd.Definition).Invoke(ILPatches.FixTelegraphReadLoop);
+                new MonoMod.Cil.ILContext(dmd.Definition).Invoke(AvatarILPatches.FixTelegraphReadLoop);
             }
-            MonoModHooks.Modify(receive, ILPatches.FixTelegraphReadLoop);
+            MonoModHooks.Modify(receive, AvatarILPatches.FixTelegraphReadLoop);
             ReceiveFixApplied = true;
         }
         catch (Exception e)
@@ -71,7 +72,7 @@ public static class AvatarFrostSmashFix
                     .Where(m =>
                     {
                         using DynamicMethodDefinition dmd = new(m);
-                        return ILPatches.IsNetModeOnlyLambda(dmd.Definition.Body);
+                        return AvatarILPatches.IsNetModeOnlyLambda(dmd.Definition.Body);
                     })
                     .ToList();
 
@@ -80,7 +81,7 @@ public static class AvatarFrostSmashFix
 
                 MonoModHooks.Modify(lambdas[0], il =>
                 {
-                    if (!ILPatches.ReplaceNetModeLambda(il, decision))
+                    if (!AvatarILPatches.ReplaceNetModeLambda(il, decision))
                         throw new Exception("Multiplayer-skip lambda changed shape.");
                 });
 

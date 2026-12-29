@@ -5,10 +5,10 @@ using Mono.Cecil;
 using Mono.Cecil.Cil;
 using MonoMod.Cil;
 
-namespace RaidReady.Common;
+namespace RaidReady.Addons.WrathOfTheGods;
 
 // IL edits kept free of tModLoader types so they can be tested offline against the real NoxusBoss.dll.
-public static class ILPatches
+public static class AvatarILPatches
 {
     // AvatarOfEmptiness.ReceiveExtraAI reads the telegraph list like this:
     //     int telegraphCount = reader.ReadInt32();
@@ -68,23 +68,5 @@ public static class ILPatches
         c.Emit(OpCodes.Call, replacement);
         c.Emit(OpCodes.Ret);
         return true;
-    }
-
-    // Inserts "[ldarg npcArg]; call callback" before every ret. Anything that jumped to a ret now jumps to
-    // the inserted code (MoveType.AfterLabel), so every exit path runs the callback.
-    public static void CallBeforeEveryReturn(ILContext il, MethodInfo callback, int npcArgIndex)
-    {
-        ILCursor c = new(il);
-        int count = 0;
-        while (c.TryGotoNext(MoveType.AfterLabel, i => i.OpCode == OpCodes.Ret))
-        {
-            if (npcArgIndex >= 0)
-                c.Emit(OpCodes.Ldarg, il.Method.Parameters[npcArgIndex]);
-            c.Emit(OpCodes.Call, callback);
-            c.Index++; // step past the ret
-            count++;
-        }
-        if (count == 0)
-            throw new Exception("no return found");
     }
 }

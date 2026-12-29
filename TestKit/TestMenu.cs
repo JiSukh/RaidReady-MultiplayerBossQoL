@@ -7,7 +7,7 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
-using RaidReady.Features;
+using RaidReady.Base;
 
 namespace RaidReady.TestKit;
 

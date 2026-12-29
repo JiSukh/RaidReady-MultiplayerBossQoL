@@ -1,12 +1,12 @@
 using System.Collections.Generic;
-using RaidReady.Common;
+using RaidReady.Base;
 using NoxusBoss.Content.NPCs.Bosses.Avatar.Projectiles;
 using NoxusBoss.Content.NPCs.Bosses.Avatar.SecondPhaseForm;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace RaidReady.Fixes;
+namespace RaidReady.Addons.WrathOfTheGods;
 
 // Avatar of Emptiness - two attacks spawn projectiles without a "server only" check, so in multiplayer every
 // client adds its own copy on top of the server's:
@@ -14,6 +14,7 @@ namespace RaidReady.Fixes;
 //  - Rubble Gravity Slam: the per-player teleport portals.
 // Every other place Avatar spawns these two projectile types is already server-only, so a client spawning one
 // while running Avatar's AI is always a duplicate.
+[JITWhenModsEnabled("NoxusBoss")]
 public static class WotGDuplicateFix
 {
     public const string FixName = "WotG Avatar duplicate projectile fix";

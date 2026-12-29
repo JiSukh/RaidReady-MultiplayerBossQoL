@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using RaidReady.Common;
+using RaidReady.Base;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.CalamitasShadow;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.Deerclops;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.Draedon.Ares;
@@ -29,7 +29,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace RaidReady.Fixes;
+namespace RaidReady.Addons.Infernum;
 
 // Severity 5: these Infernum bosses pick a target at the start of the fight and only switch if that player
 // dies or gets 4000+ units away. Here, whenever one of them starts a new attack, the server picks a new

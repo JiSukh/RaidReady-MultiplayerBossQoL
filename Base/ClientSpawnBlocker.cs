@@ -6,7 +6,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace RaidReady.Common;
+namespace RaidReady.Base;
 
 // In multiplayer the server owns every boss and every boss projectile. Boss AI still runs on each client
 // (for smooth movement), so any spawn call that isn't wrapped in a "server only" check runs on clients too:

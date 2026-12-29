@@ -1,10 +1,9 @@
 using System;
-using RaidReady.Common;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace RaidReady.Features;
+namespace RaidReady.Base;
 
 // Replaces each mod's own multiplayer boss health scaling with one simple rule:
 //   boss health = single-player health * (1 + X% per extra player)

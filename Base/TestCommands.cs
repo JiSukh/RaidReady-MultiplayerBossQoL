@@ -8,7 +8,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace RaidReady.Features;
+namespace RaidReady.Base;
 
 // Test helpers so a boss gauntlet can be run back to back. Type these in chat.
 //   /mptest list            - numbered boss list with where to fight each one

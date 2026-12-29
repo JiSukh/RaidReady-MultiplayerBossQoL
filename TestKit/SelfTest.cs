@@ -1,4 +1,5 @@
 using System;
+using RaidReady.Base;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -112,7 +113,7 @@ public class SelfTest : ModSystem
         {
             if (++tick < 120)
                 return;
-            Features.MPGodPlayer.Enabled = true;
+            MPGodPlayer.Enabled = true;
             TestBots.SetCount(2);
             Next();
             return;
@@ -157,7 +158,7 @@ public class SelfTest : ModSystem
     private void PressMenu()
     {
         TestMenuSystem menu = ModContent.GetInstance<TestMenuSystem>();
-        string State() => $"boss={BossTest.Current?.Name ?? "none"} alive={BossTest.Alive().Count > 0} phase={BossTest.PhaseNow()} enraged={BossTest.Enraged} bots={TestBots.Count} mode={TestBots.Mode} god={Features.MPGodPlayer.Enabled}";
+        string State() => $"boss={BossTest.Current?.Name ?? "none"} alive={BossTest.Alive().Count > 0} phase={BossTest.PhaseNow()} enraged={BossTest.Enraged} bots={TestBots.Count} mode={TestBots.Mode} god={MPGodPlayer.Enabled}";
         void Press(string what, float x, float y) => Write($"  press {what}: hit \"{menu.Press(32 + x, 262 + y)}\"");
         switch (tick++)
         {
@@ -175,7 +176,7 @@ public class SelfTest : ModSystem
         }
     }
 
-    private static bool IsEnraged(List<NPC> alive) => alive.Any(n => n.TryGetGlobalNPC(out CalamityMod.NPCs.CalamityGlobalNPC c) && c.CurrentlyEnraged);
+    private static bool IsEnraged(List<NPC> alive) => ModLoader.HasMod("CalamityMod") && alive.Any(CalamityEnrage.IsEnraged);
 
     private void Next()
     {
@@ -203,4 +204,10 @@ public class TestPilotCheck : ModPlayer
         if (Holding && Player.whoAmI == Main.myPlayer)
             Player.controlJump = true;
     }
+}
+
+[JITWhenModsEnabled("CalamityMod")]
+public static class CalamityEnrage
+{
+    public static bool IsEnraged(NPC npc) => npc.TryGetGlobalNPC(out CalamityMod.NPCs.CalamityGlobalNPC c) && c.CurrentlyEnraged;
 }

@@ -1,7 +1,7 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace RaidReady.Common;
+namespace RaidReady.Base;
 
 public enum PlayerClass { Melee, Ranged, Magic, Rogue, Summoner, Other }
 

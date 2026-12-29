@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using InfernumMode.Content.Buffs;
-using RaidReady.Common;
+using RaidReady.Base;
 using InfernumMode;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.BrimstoneElemental;
 using InfernumMode.Content.BehaviorOverrides.BossAIs.CalamitasShadow;
@@ -18,7 +18,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace RaidReady.Fixes;
+namespace RaidReady.Addons.Infernum;
 
 // Severity 4 (Loa chose "everyone"): several Infernum mechanics only act on the player the boss is targeting,
 // because the code says "target.X = ...". In multiplayer, boss AI runs on every client, but only the

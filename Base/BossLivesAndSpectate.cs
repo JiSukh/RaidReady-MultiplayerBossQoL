@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using RaidReady.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,7 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace RaidReady.Features;
+namespace RaidReady.Base;
 
 // Boss-fight lives + spectating (multiplayer only).
 //

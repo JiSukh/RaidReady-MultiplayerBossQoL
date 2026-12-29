@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using RaidReady.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -8,7 +7,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace RaidReady.Features;
+namespace RaidReady.Base;
 
 // Draws the head icon of every boss currently targeting a player above that player's head, so everyone can see
 // who the boss is going after. Uses npc.target, which the server syncs to all clients.

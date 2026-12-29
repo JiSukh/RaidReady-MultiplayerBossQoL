@@ -28,8 +28,9 @@ Configs: {
 		DisplayName: Raid Ready
 
 		Headers: {
-			BugFixes: Bug fixes
-			Gameplay: Multiplayer gameplay
+			Base: Every boss
+			Infernum: Infernum add-on (needs Infernum Mode)
+			WrathOfTheGods: Wrath of the Gods add-on (needs Wrath of the Gods)
 			Diagnostics: Diagnostics
 		}
 

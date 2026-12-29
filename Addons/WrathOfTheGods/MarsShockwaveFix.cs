@@ -1,5 +1,5 @@
 using System;
-using RaidReady.Common;
+using RaidReady.Base;
 using Luminance.Core.Graphics;
 using Microsoft.Xna.Framework;
 using NoxusBoss.Content.NPCs.Bosses.Draedon.Projectiles;
@@ -8,14 +8,17 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace RaidReady.Fixes;
+namespace RaidReady.Addons.WrathOfTheGods;
 
 // Mars - Electric Shockwave
 // WotG only pushes players and Solyn back when Main.netMode == SinglePlayer, so in multiplayer the
 // shockwave does nothing. Players own their own movement in Terraria, so each client pushes its own
 // player; the server pushes Solyn (an NPC) and syncs her.
+[JITWhenModsEnabled("NoxusBoss")]
 public class MarsShockwaveFix : GlobalProjectile
 {
+    public override bool IsLoadingEnabled(Mod mod) => ModLoader.HasMod("NoxusBoss");
+
     public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) =>
         entity.type == ModContent.ProjectileType<ElectricShockwave>();
 

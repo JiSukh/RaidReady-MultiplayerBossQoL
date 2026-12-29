@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
-using RaidReady.Common;
+using RaidReady.Base;
 using NoxusBoss.Content.NPCs.Bosses.Avatar.SecondPhaseForm;
 using NoxusBoss.Content.NPCs.Bosses.Draedon;
 using NoxusBoss.Content.NPCs.Bosses.NamelessDeity;
@@ -11,7 +11,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace RaidReady.Fixes;
+namespace RaidReady.Addons.WrathOfTheGods;
 
 // Fixes found in Loa's first WotG test session (11 Nov 2026).
 //
@@ -26,6 +26,7 @@ namespace RaidReady.Fixes;
 //    replays those frames, so anything triggered on an exact frame (sounds, screen shakes, looping sounds,
 //    flashes) can fire twice or stack up. If the attack hasn't changed and the client is only slightly ahead,
 //    we keep the client's timer.
+[JITWhenModsEnabled("NoxusBoss")]
 public static class WotGClientFixes
 {
     public const string ConstellationFixName = "WotG Nameless constellation crash fix";
