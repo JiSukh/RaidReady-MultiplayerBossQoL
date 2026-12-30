@@ -23,7 +23,8 @@ public class TargetMarkerSystem : ModSystem
 
     private static bool Draw()
     {
-        if (Main.netMode != NetmodeID.MultiplayerClient || !(RaidReadyClientConfig.Instance?.ShowTargetMarker ?? false))
+        // With one player there is nothing to show. The test kit's bots count.
+        if (Main.CurrentFrameFlags.ActivePlayersCount < 2 || !(RaidReadyClientConfig.Instance?.ShowTargetMarker ?? false))
             return true;
 
         headsByPlayer.Clear();

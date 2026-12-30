@@ -165,6 +165,12 @@ public static class InfernumTargetAlternation
         if (!Enabled || npc is null || !npc.active)
             return;
 
+        if (npc.type == NPCID.QueenBee)
+        {
+            QueenBeeLead.OnAttackSelected(npc); // keeps each target for a few attacks
+            return;
+        }
+
         // Combo bosses can run two selection methods in the same frame; only switch once.
         if (lastSwitchTick.TryGetValue(npc.whoAmI, out uint tick) && tick == Main.GameUpdateCount)
             return;

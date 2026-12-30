@@ -6,6 +6,7 @@ using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace RaidReady.TestKit;
@@ -19,24 +20,42 @@ public class SelfTest : ModSystem
     private static readonly int[] Part = (Environment.GetEnvironmentVariable("BOSSTEST_PART") ?? "0/1").Split('/').Select(int.Parse).ToArray();
     // BOSSTEST_ONLY=Golem,Providence runs just those.
     private static readonly string[] Only = Environment.GetEnvironmentVariable("BOSSTEST_ONLY")?.Split(',');
+    // BOSSTEST_WATCH=150 watches one boss for that many seconds of game time and logs who it hunts, with BOSSTEST_LIFE=0.4
+    // to hold its health there, BOSSTEST_BOTS=3 for the number of bots and BOSSTEST_SPEED=4 to run faster than real time.
+    private static readonly int Watch = (int)Number("BOSSTEST_WATCH", 0) * 60;
+    private static readonly float Life = Number("BOSSTEST_LIFE", 1f);
+    private static readonly int Bots = (int)Number("BOSSTEST_BOTS", 2), Speed = (int)Number("BOSSTEST_SPEED", 1);
+    // BOSSTEST_CASE=leave makes her target drop out, far keeps the bots about 3000 units away.
+    private static readonly string Case = Environment.GetEnvironmentVariable("BOSSTEST_CASE");
+    // BOSSTEST_PLAY=1 opens the test world with a geared test character and three bots, then leaves you to play.
+    private static readonly bool Play = Environment.GetEnvironmentVariable("BOSSTEST_PLAY") is not null;
+    private bool ready;
     private readonly HashSet<string> targets = [];
     private int boss = -1, tick;
     private string line, shot;
 
     public override void Load()
     {
-        if (Out is null || Main.dedServ)
+        if ((Out is null && !Play) || Main.dedServ)
             return;
         Main.OnPostDraw += Capture;
+        if (Play)
+            return;
         // Singleplayer pauses when its window isn't in front, which would stall copies running side by side.
         MonoModHooks.Add(typeof(Game).GetProperty("IsActive").GetMethod, (Func<Game, bool> _, Game _) => true);
+        if (Speed > 1)
+            On_Main.DoUpdate += (On_Main.orig_DoUpdate orig, Main self, ref GameTime time) =>
+            {
+                for (int i = 0; i < (TestArena.InTestWorld ? Speed : 1); i++)
+                    orig(self, ref time);
+            };
         // Never outlive the run, even if something hangs.
         watchdog = new System.Threading.Timer(_ => Quit(), null, 240_000, System.Threading.Timeout.Infinite);
     }
 
     public override void Unload()
     {
-        if (Out is not null && !Main.dedServ)
+        if ((Out is not null || Play) && !Main.dedServ)
             Main.OnPostDraw -= Capture;
     }
 
@@ -87,14 +106,36 @@ public class SelfTest : ModSystem
 
     public override void PostSetupContent()
     {
-        if (Out is not null && !Main.dedServ && !File.Exists(Path.Combine(Main.PlayerPath, Tester + ".plr")))
+        if ((Out is not null || Play) && !Main.dedServ && !File.Exists(Path.Combine(Main.PlayerPath, Tester + ".plr")))
             Terraria.IO.PlayerFileData.CreateAndSave(new Player { name = Tester, statLifeMax = 500, statLife = 500 });
     }
 
-    private static void Write(string text) => File.AppendAllText(Path.Combine(Out, "results.txt"), text + "\n");
+    private static void Write(string text) { if (Out is not null) File.AppendAllText(Path.Combine(Out, "results.txt"), text + "\n"); }
+
+    // Enough gear for a fight around Queen Bee.
+    private static void GetReady()
+    {
+        Player player = Main.LocalPlayer;
+        int[] items = [ItemID.Minishark, ItemID.NightsEdge, ItemID.DemonScythe, ItemID.EndlessMusketPouch, ItemID.HealingPotion, ItemID.ManaPotion];
+        for (int i = 0; i < items.Length; i++)
+        {
+            player.inventory[i].SetDefaults(items[i]);
+            player.inventory[i].stack = Math.Min(player.inventory[i].maxStack, 30);
+        }
+        int[] armor = [ItemID.NecroHelmet, ItemID.NecroBreastplate, ItemID.NecroGreaves];
+        for (int i = 0; i < armor.Length; i++)
+            player.armor[i].SetDefaults(armor[i]);
+        player.statManaMax = 200;
+        TestBots.SetCount(3);
+    }
 
     public override void PostUpdateEverything()
     {
+        if (Play && !ready && TestArena.InTestWorld && Main.LocalPlayer.name == Tester && ++tick > 60)
+        {
+            ready = true;
+            GetReady();
+        }
         if (Out is null || !TestArena.InTestWorld)
             return;
         if (Main.LocalPlayer.name != Tester || Main.ActivePlayerFileData.IsCloudSave)
@@ -114,12 +155,17 @@ public class SelfTest : ModSystem
             if (++tick < 120)
                 return;
             MPGodPlayer.Enabled = true;
-            TestBots.SetCount(2);
+            TestBots.SetCount(Bots);
             Next();
             return;
         }
 
         tick++;
+        if (Watch > 0)
+        {
+            WatchTargets();
+            return;
+        }
         if (Only is not null && tick % 60 == 0)
             Write($"  t{tick} " + string.Join(" | ", BossTest.Alive().Take(1).Select(n => $"pos {(n.Center - Main.LocalPlayer.Center) / 16f:0} life {n.life} ai {n.ai[0]:0},{n.ai[1]:0} timeLeft {n.timeLeft}")));
         TestBoss current = BossTest.Bosses[boss];
@@ -149,6 +195,62 @@ public class SelfTest : ModSystem
             Write(line);
             Next();
         }
+    }
+
+    private static float Number(string name, float normal) =>
+        float.TryParse(Environment.GetEnvironmentVariable(name), System.Globalization.CultureInfo.InvariantCulture, out float value) ? value : normal;
+
+    private readonly Dictionary<string, int> hunted = [];
+    private int lastTarget = -1, lastAttack = -1, switchedAt = -1;
+
+    private void WatchTargets()
+    {
+        NPC npc = BossTest.Alive().FirstOrDefault();
+        if (npc is null || tick < 160)
+        {
+            if (tick > 160)
+            {
+                Write($"GONE at {tick / 60f:0.0}s");
+                Quit();
+            }
+            return;
+        }
+        if (Life < 1f)
+            npc.life = Math.Min(npc.life, (int)(npc.lifeMax * Life));
+
+        if (Case == "far")
+            TestBots.Mode = BotMode.FarAway;
+        // The player she is hunting drops out partway through an attack.
+        if (Case == "leave" && tick > 160 + Watch / 3 && npc.target >= 2 && npc.ai[1] > 30f)
+        {
+            Write($"  {tick / 60f,6:0.0}s {Main.player[npc.target].name} leaves");
+            TestBots.SetCount(1);
+        }
+
+        string name = Main.player[npc.target].name;
+        hunted[name] = hunted.GetValueOrDefault(name) + 1;
+        if (npc.target != lastTarget || (int)npc.ai[0] != lastAttack)
+        {
+            bool switched = npc.target != lastTarget;
+            Write($"  {tick / 60f,6:0.0}s attack {npc.ai[0]:0} on {name}{(switched ? (int)npc.ai[0] == lastAttack ? "  SWITCHED MID-ATTACK" : "  switched" : "")}");
+            if (switched)
+                switchedAt = tick;
+            lastTarget = npc.target;
+            lastAttack = (int)npc.ai[0];
+        }
+        // How long after a switch she takes to move fast, which is when a charge starts.
+        if (switchedAt > 160 && npc.velocity.Length() > 15f)
+        {
+            Write($"          first fast move {tick - switchedAt} frames after the switch");
+            switchedAt = -1;
+        }
+        if (tick == 160 + Watch / 2)
+            shot = "watch";
+        if (tick < 160 + Watch)
+            return;
+        Write("hunted: " + string.Join(", ", hunted.Select(h => $"{h.Key} {100f * h.Value / hunted.Values.Sum():0}%")));
+        Write("DONE");
+        Quit();
     }
 
     private bool pressing;

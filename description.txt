@@ -15,6 +15,7 @@ Infernum:
 - Providence: arena walls now hold every player in multiplayer (Infernum only did this in singleplayer).
 - Hazards for everyone: Cultist/Ravager/Guardian borders, Brimstone's rose ring, Calamitas Clone and Polterghast's Madness circles, Crabulon's claw slam and SCal's leave-arena kill now affect every player, not just the boss's target.
 - Boss targeting: ~20 bosses that stuck to one player all fight now re-pick each attack - weighted by class (default melee 7 / ranged 5 / magic 4 / rogue 5 / summoner 3) or simply alternating.
+- Queen Bee: hunts one player for a few attacks, then turns to someone else, with a short pause and a roar as warning.
 - Crash guard: errors in Infernum boss/projectile AI are caught and logged ([InfernumGuard]) instead of crashing the game or server.
 
 Wrath of the Gods:

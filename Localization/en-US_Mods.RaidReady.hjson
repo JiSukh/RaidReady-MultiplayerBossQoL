@@ -81,6 +81,7 @@ Configs: {
 				For ~20 Infernum bosses that normally stick to one player all fight. Applied each time the boss starts a new attack (Providence and DoG every 10 seconds).
 				Alternate: next player in turn.
 				Weighted by class: random pick using the class weights below (based on the weapon each player is using).
+				Queen Bee keeps each target for a few attacks, and never picks the same player twice in a row.
 				'''
 		}
 

@@ -11,6 +11,7 @@ public static class InfernumAddon
         InfernumFixes.Apply(mod);
         InfernumSharedMechanics.Apply(mod);
         InfernumTargetAlternation.Apply(mod);
+        QueenBeeLead.Apply(mod);
     }
 
     public static void PostSetupContent() => InfernumFixes.PostSetupContent();

@@ -29,6 +29,7 @@ Per-player settings: spectate a teammate while dead (`[` / `]` to switch), boss 
 
 - **Shared hazards** - Cultist/Ravager/Guardian borders, Brimstone's rose ring, Calamitas Clone and Polterghast's Madness circles, Crabulon's claw slam and SCal's leave-arena kill affect every player, not just the boss's target.
 - **Boss targeting** - ~20 Infernum bosses that stuck to one player all fight re-pick each attack: weighted by class (default melee 7 / ranged 5 / rogue 5 / magic 4 / summoner 3 / other 5) or alternating.
+- **Queen Bee steady lead** - hunts one player for a few attacks (about 8 to 17 seconds), then turns to someone else between attacks. She never picks the same player twice in a row, hovers for a moment if her next attack would start straight away, and the player she turned to hears a roar. Follows the boss targeting setting above. Tested with bots in singleplayer, not yet in real multiplayer.
 
 | Fix | What was wrong |
 |---|---|
